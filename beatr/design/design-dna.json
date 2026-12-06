@@ -1,0 +1,456 @@
+{
+  "meta": {
+    "name": "Beatr. — DNA extraído e aplicado",
+    "description": "Descoberta cultural com os cards e perfis do design original e nova hierarquia editorial para home e divulgação.",
+    "source_references": [
+      "design original/Home.png",
+      "design original/Perfil.png",
+      "design original/Evento.png",
+      "design original/Web 1366 – 3.png",
+      "DESIGN.md (referência secundária)",
+      "VESTERAS_CONTEXTO_PARA_CLAUDE.md (contexto de produto)"
+    ],
+    "created_at": "2026-09-20"
+  },
+  "design_system": {
+    "color": {
+      "palette_type": "Interface neutra; cor nas fotografias e nos ingressos",
+      "primary": {
+        "hex": "#222222",
+        "role": "Texto e ações primárias da home e divulgação; valor de DESIGN.md"
+      },
+      "secondary": {
+        "hex": "#666666",
+        "role": "Texto de apoio"
+      },
+      "accent": {
+        "hex": "#a65b36",
+        "role": "Cor medida das fotografias; não aplicada como cor de controles"
+      },
+      "neutral": {
+        "scale": [
+          "#ffffff",
+          "#f7f7f7",
+          "#e7e7e7",
+          "#666666",
+          "#222222",
+          "#161312"
+        ],
+        "usage": "Branco no fundo. #222222 no texto por decisão de DESIGN.md. #161312 é o cluster escuro medido na referência fotográfica."
+      },
+      "semantic": {
+        "success": "#222222 com ícone e texto",
+        "warning": "#222222 com mensagem contextual",
+        "error": "#222222 com role alert e mensagem de recuperação",
+        "info": "#666666"
+      },
+      "surface": {
+        "background": "#ffffff",
+        "card": "#ffffff",
+        "elevated": "#ffffff"
+      },
+      "contrast_strategy": "Texto escuro sobre branco; sem cor como único indicador",
+      "measurement": {
+        "k": 8,
+        "sampling": {
+          "method": "deterministic_stratified",
+          "max_pixels": 160000,
+          "sampled_pixels": 160000
+        }
+      },
+      "measured_palette": [
+        {
+          "hex": "#ffffff",
+          "coverage": 0.6615,
+          "role": "background"
+        },
+        {
+          "hex": "#161312",
+          "coverage": 0.1068,
+          "role": "text"
+        },
+        {
+          "hex": "#423a31",
+          "coverage": 0.0712,
+          "role": "unassigned"
+        },
+        {
+          "hex": "#c6d4d7",
+          "coverage": 0.047,
+          "role": "unassigned"
+        },
+        {
+          "hex": "#6a7b83",
+          "coverage": 0.0453,
+          "role": "unassigned"
+        },
+        {
+          "hex": "#b7a992",
+          "coverage": 0.0333,
+          "role": "unassigned"
+        },
+        {
+          "hex": "#a65b36",
+          "coverage": 0.0262,
+          "role": "accent"
+        },
+        {
+          "hex": "#277cc1",
+          "coverage": 0.0086,
+          "role": "unassigned"
+        }
+      ]
+    },
+    "typography": {
+      "type_scale": {
+        "display": {
+          "size": "76px",
+          "weight": 700,
+          "line_height": 1.04,
+          "tracking": "-4px"
+        },
+        "heading_1": {
+          "size": "52px",
+          "weight": 700,
+          "line_height": 1.1,
+          "tracking": "-2px"
+        },
+        "heading_2": {
+          "size": "30px",
+          "weight": 700,
+          "line_height": 1.2,
+          "tracking": "-.025em"
+        },
+        "heading_3": {
+          "size": "19px",
+          "weight": 700,
+          "line_height": 1.3,
+          "tracking": "normal"
+        },
+        "body": {
+          "size": "16px",
+          "weight": 400,
+          "line_height": 1.5,
+          "tracking": "normal"
+        },
+        "body_small": {
+          "size": "14px",
+          "weight": 400,
+          "line_height": 1.5,
+          "tracking": "normal"
+        },
+        "caption": {
+          "size": "12px",
+          "weight": 400,
+          "line_height": 1.4,
+          "tracking": "normal"
+        },
+        "overline": {
+          "size": "14px",
+          "weight": 500,
+          "line_height": 1.5,
+          "tracking": "normal"
+        }
+      },
+      "font_families": {
+        "heading": "Circular Std",
+        "body": "Circular Std",
+        "mono": "Não utilizado"
+      },
+      "font_style_notes": "Família identificada no PDF; arquivos completos WOFF2 encontrados no material local do usuário."
+    },
+    "spacing": {
+      "base_unit": "8px",
+      "scale": [
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        80,
+        96
+      ],
+      "content_density": "Confortável",
+      "section_rhythm": "56px em home; 35px no celular; perfil conserva coluna estreita e listas espaçadas."
+    },
+    "layout": {
+      "grid_system": "CSS Grid com largura máxima e gutters responsivos",
+      "max_content_width": "1200px; perfis 1090px; evento 1060px",
+      "columns": "Eventos e locais: 3/1. Artistas: 4/2. Perfis: proporções medidas do original.",
+      "gutter": "32px desktop; 20px mobile",
+      "breakpoints": [
+        560,
+        800,
+        1100,
+        1440
+      ],
+      "alignment_tendency": "Cards e perfis seguem o original; home editorial; divulgação com abertura centralizada no desktop."
+    },
+    "shape": {
+      "border_radius": {
+        "small": "0px nos componentes originais",
+        "medium": "8px nos controles novos",
+        "large": "10px em fotos editoriais; 12px em diálogos",
+        "pill": "50% apenas favoritos e avatares"
+      },
+      "border_usage": "1px em busca, filtros e listas; 2px no painel de ingresso original",
+      "divider_style": "Linhas cinzas discretas"
+    },
+    "elevation": {
+      "shadow_style": "Sem sombras de cards",
+      "levels": {
+        "low": "Nenhuma",
+        "medium": "Nenhuma",
+        "high": "Backdrop escuro no diálogo"
+      },
+      "depth_cues": "Sobreposição do retrato e isolamento do diálogo"
+    },
+    "iconography": {
+      "style": "Contorno",
+      "stroke_weight": "Regular",
+      "size_scale": [
+        13,
+        16,
+        18,
+        20,
+        24,
+        32
+      ],
+      "preferred_set": "Phosphor Icons"
+    },
+    "motion": {
+      "easing": "power2.out na entrada; ease em feedback",
+      "duration_scale": {
+        "micro": "180ms",
+        "normal": "350ms",
+        "macro": "550ms"
+      },
+      "entrance_pattern": "Uma entrada do título da home",
+      "exit_pattern": "Sem transição de rota imposta",
+      "philosophy": "Movimento mínimo, com cleanup e prefers-reduced-motion"
+    },
+    "components": {
+      "button_style": "Preto com branco na home; vermelho nos ingressos; contorno nas ações de perfil",
+      "input_style": "Busca segmentada; label visível e foco explícito",
+      "card_style": "Sem moldura; fotografia, título e metadados do original",
+      "navigation_pattern": "Logo à esquerda, navegação e conta; menu no celular",
+      "modal_style": "Dialog nativo, Escape, foco contido e retorno ao acionador",
+      "list_style": "Eventos com data à esquerda e ações abaixo",
+      "component_notes": "Localização substitui estrelas abaixo do nome do local."
+    }
+  },
+  "design_style": {
+    "aesthetic": {
+      "mood": [
+        "cultural",
+        "urbano",
+        "convidativo",
+        "sóbrio"
+      ],
+      "visual_metaphor": "Agenda cultural e revista de música",
+      "era_influence": "Editorial digital contemporâneo",
+      "genre": "Marketplace cultural",
+      "personality_traits": [
+        "direto",
+        "curioso",
+        "social"
+      ],
+      "adjectives": [
+        "fotográfico",
+        "arejado",
+        "legível"
+      ]
+    },
+    "visual_language": {
+      "complexity": "Moderada",
+      "ornamentation": "Nenhuma",
+      "whitespace_usage": "Separa descoberta de divulgação",
+      "visual_weight_distribution": "Título, fotografia, listas",
+      "focal_strategy": "Uma fotografia de festival no hero",
+      "contrast_level": "Alto no texto; natural nas fotos",
+      "texture_usage": "Somente fotografia original"
+    },
+    "composition": {
+      "hierarchy_method": "Escala tipográfica e espaço",
+      "balance_type": "Assimetria moderada na home; perfil local centralizado",
+      "flow_direction": "Vertical",
+      "grouping_strategy": "Eventos, artistas, locais e divulgação",
+      "negative_space_role": "Separar grupos sem cards adicionais"
+    },
+    "imagery": {
+      "photo_treatment": "Recortes do material original, sem filtros de cor",
+      "illustration_style": "Não utilizada",
+      "graphic_elements": "Ícones utilitários",
+      "pattern_usage": "Nenhum",
+      "image_shape": "Retangulares; retrato nos artistas"
+    },
+    "interaction_feel": {
+      "feedback_style": "Estado pressionado, preenchimento de favorito e confirmação textual",
+      "hover_behavior": "Mudança discreta de cor; favoritos visíveis no foco",
+      "transition_personality": "Curta e funcional",
+      "loading_style": "Dimensões reservadas e lazy loading",
+      "microinteraction_density": "Baixa"
+    },
+    "brand_voice_in_ui": {
+      "tone": "Convite à vida fora da tela",
+      "formality": "Conversacional",
+      "cta_style": "Verbo concreto; uma ação por botão",
+      "empty_state_approach": "Explica como começar ou limpar filtros",
+      "error_tone": "Direto, com próximo passo"
+    }
+  },
+  "visual_effects": {
+    "overview": {
+      "effect_intensity": "Baixa",
+      "performance_tier": "Leve",
+      "fallback_strategy": "Conteúdo estático em movimento reduzido",
+      "primary_technology": "CSS e GSAP com useGSAP"
+    },
+    "background_effects": {
+      "type": "none",
+      "description": "Não observado na referência estática; sem efeito adicional.",
+      "technology": "Não observado na referência estática; sem efeito adicional.",
+      "params": {
+        "color_palette": "Não observado na referência estática; sem efeito adicional.",
+        "speed": "Não observado na referência estática; sem efeito adicional.",
+        "density": "Não observado na referência estática; sem efeito adicional.",
+        "opacity": "Não observado na referência estática; sem efeito adicional.",
+        "blend_mode": "Não observado na referência estática; sem efeito adicional."
+      }
+    },
+    "particle_systems": {
+      "enabled": false,
+      "type": "Não observado na referência estática; sem efeito adicional.",
+      "description": "Não observado na referência estática; sem efeito adicional.",
+      "technology": "Não observado na referência estática; sem efeito adicional.",
+      "params": {
+        "count": "Não observado na referência estática; sem efeito adicional.",
+        "shape": "Não observado na referência estática; sem efeito adicional.",
+        "size_range": "Não observado na referência estática; sem efeito adicional.",
+        "movement_pattern": "Não observado na referência estática; sem efeito adicional.",
+        "color_behavior": "Não observado na referência estática; sem efeito adicional.",
+        "interaction": "Não observado na referência estática; sem efeito adicional.",
+        "spawn_area": "Não observado na referência estática; sem efeito adicional."
+      }
+    },
+    "3d_elements": {
+      "enabled": false,
+      "type": "Não observado na referência estática; sem efeito adicional.",
+      "description": "Não observado na referência estática; sem efeito adicional.",
+      "technology": "Não observado na referência estática; sem efeito adicional.",
+      "params": {
+        "renderer": "Não observado na referência estática; sem efeito adicional.",
+        "lighting": "Não observado na referência estática; sem efeito adicional.",
+        "camera": "Não observado na referência estática; sem efeito adicional.",
+        "materials": "Não observado na referência estática; sem efeito adicional.",
+        "geometry": "Não observado na referência estática; sem efeito adicional.",
+        "post_processing": "Não observado na referência estática; sem efeito adicional.",
+        "interaction_model": "Não observado na referência estática; sem efeito adicional."
+      }
+    },
+    "shader_effects": {
+      "enabled": false,
+      "type": "Não observado na referência estática; sem efeito adicional.",
+      "description": "Não observado na referência estática; sem efeito adicional.",
+      "technology": "Não observado na referência estática; sem efeito adicional.",
+      "params": {
+        "uniforms": "Não observado na referência estática; sem efeito adicional.",
+        "vertex_manipulation": "Não observado na referência estática; sem efeito adicional.",
+        "fragment_output": "Não observado na referência estática; sem efeito adicional.",
+        "noise_type": "Não observado na referência estática; sem efeito adicional.",
+        "distortion": "Não observado na referência estática; sem efeito adicional."
+      }
+    },
+    "scroll_effects": {
+      "parallax": {
+        "enabled": false,
+        "layers": "Não observado na referência estática; sem efeito adicional.",
+        "depth_range": "Não observado na referência estática; sem efeito adicional.",
+        "speed_curve": "Não observado na referência estática; sem efeito adicional."
+      },
+      "scroll_triggered_animations": {
+        "enabled": false,
+        "trigger_points": "Não observado na referência estática; sem efeito adicional.",
+        "animation_type": "Não observado na referência estática; sem efeito adicional.",
+        "scrub_behavior": "Não observado na referência estática; sem efeito adicional."
+      },
+      "scroll_morphing": {
+        "enabled": false,
+        "description": "Não observado na referência estática; sem efeito adicional."
+      }
+    },
+    "text_effects": {
+      "type": "Entrada única por bloco",
+      "description": "Título aparece com 16px de deslocamento e opacidade; sem quebra por caracteres",
+      "technology": "GSAP",
+      "params": {
+        "split_strategy": "Nenhuma",
+        "animation_per_unit": "Bloco completo",
+        "stagger": 0,
+        "effect_style": "power2.out"
+      }
+    },
+    "cursor_effects": {
+      "enabled": false,
+      "type": "Não observado na referência estática; sem efeito adicional.",
+      "description": "Não observado na referência estática; sem efeito adicional.",
+      "params": {
+        "shape": "Não observado na referência estática; sem efeito adicional.",
+        "size": "Não observado na referência estática; sem efeito adicional.",
+        "blend_mode": "Não observado na referência estática; sem efeito adicional.",
+        "trail": "Não observado na referência estática; sem efeito adicional.",
+        "interaction_zone": "Não observado na referência estática; sem efeito adicional."
+      }
+    },
+    "image_effects": {
+      "type": "Crossfade funcional",
+      "description": "Foto muda ao escolher o público na divulgação",
+      "technology": "GSAP",
+      "params": {
+        "filter_pipeline": "Nenhum",
+        "hover_transform": "Nenhum",
+        "reveal_animation": "Opacidade por 350ms",
+        "distortion_type": "Nenhuma"
+      }
+    },
+    "glassmorphism_neumorphism": {
+      "enabled": false,
+      "style": "Não observado na referência estática; sem efeito adicional.",
+      "params": {
+        "blur_radius": "Não observado na referência estática; sem efeito adicional.",
+        "transparency": "Não observado na referência estática; sem efeito adicional.",
+        "border_treatment": "Não observado na referência estática; sem efeito adicional.",
+        "shadow_type": "Não observado na referência estática; sem efeito adicional.",
+        "light_source_angle": "Não observado na referência estática; sem efeito adicional."
+      }
+    },
+    "canvas_drawings": {
+      "enabled": false,
+      "type": "Não observado na referência estática; sem efeito adicional.",
+      "description": "Não observado na referência estática; sem efeito adicional.",
+      "technology": "Não observado na referência estática; sem efeito adicional.",
+      "params": {
+        "draw_method": "Não observado na referência estática; sem efeito adicional.",
+        "animation_loop": "Não observado na referência estática; sem efeito adicional.",
+        "color_scheme": "Não observado na referência estática; sem efeito adicional.",
+        "responsiveness": "Não observado na referência estática; sem efeito adicional.",
+        "interaction": "Não observado na referência estática; sem efeito adicional."
+      }
+    },
+    "svg_animations": {
+      "enabled": false,
+      "type": "Não observado na referência estática; sem efeito adicional.",
+      "description": "Não observado na referência estática; sem efeito adicional.",
+      "params": {
+        "animation_method": "Não observado na referência estática; sem efeito adicional.",
+        "path_morphing": "Não observado na referência estática; sem efeito adicional.",
+        "stroke_animation": "Não observado na referência estática; sem efeito adicional.",
+        "filter_effects": "Não observado na referência estática; sem efeito adicional."
+      }
+    },
+    "composite_notes": "Não há canvas, WebGL, shaders, cursor customizado, partículas, parallax ou animação contínua. Referências estáticas não comprovam comportamento original. Animações adicionadas apenas na home e divulgação."
+  }
+}

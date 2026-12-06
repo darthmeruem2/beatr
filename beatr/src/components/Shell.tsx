@@ -1,0 +1,10 @@
+'use client';
+import Link from 'next/link';
+import {usePathname} from 'next/navigation';
+import {useState} from 'react';
+import {ArrowUpRight,Heart,List,X,User} from '@phosphor-icons/react';
+export function Header({signedIn}:{signedIn:boolean}){
+ const path=usePathname();const[open,setOpen]=useState(false);
+ return <header className="site-header"><div className="nav-wrap"><Link className="wordmark" href="/" onClick={()=>setOpen(false)}>Beatr.</Link><nav className={`main-nav ${open?'is-open':''}`} aria-label="Navegação principal">{[['/','Descobrir'],['/artistas','Artistas'],['/locais','Locais']].map(([url,label])=><Link href={url} key={url} aria-current={path===url?'page':undefined} onClick={()=>setOpen(false)}>{label}</Link>)}<Link className="mobile-promote" href="/divulgar" onClick={()=>setOpen(false)}>Divulgue na Beatr.</Link></nav><div className="nav-actions"><Link className="promote-link" href="/divulgar">Divulgue na Beatr. <ArrowUpRight size={16}/></Link><Link className="icon-button" href="/agenda" aria-label="Sua agenda"><Heart size={20}/></Link><Link className="account-button" href={signedIn?'/conta':'/entrar'}><User size={19}/><span>Minha conta</span></Link><button className="icon-button mobile-menu" onClick={()=>setOpen(!open)} aria-expanded={open} aria-label={open?'Fechar menu':'Abrir menu'}>{open?<X/>:<List/>}</button></div></div></header>;
+}
+export function Footer({demo}:{demo:boolean}){return <footer className="site-footer"><div className="container footer-top"><div><Link className="wordmark" href="/">Beatr.</Link><p>Onde ir. Quem encontrar. O que viver.</p></div><div className="footer-links"><Link href="/eventos">Encontre um evento</Link><Link href="/divulgar">Divulgue na Beatr.</Link><Link href="/painel">Área de gestão</Link><Link href="/privacidade">Privacidade</Link><Link href="/termos">Termos de uso</Link></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Beatr.</span>{demo&&<span>Prévia visual · Catálogo demonstrativo, sem venda de ingressos.</span>}</div></footer>;}

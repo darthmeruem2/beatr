@@ -1,0 +1,5 @@
+import Link from 'next/link';
+import {serverClient} from '@/lib/supabase/server';
+import {hasBackend} from '@/lib/env';
+import {profileSchema} from '@/lib/domain';
+export default async function People({searchParams}:{searchParams:Promise<{q?:string}>}){const{q=''}=await searchParams;const c=hasBackend()?await serverClient():null;const result=c?await c.from('profiles').select('*').ilike('display_name','%'+q.replace(/[%_]/g,'').slice(0,100)+'%').eq('onboarding_complete',true).limit(50):null;const people=profileSchema.array().parse(result?.data||[]);return <div className="container product-page"><h1>Encontre quem vive a mesma cena.</h1><form className="form-panel"><label>Buscar pessoas<input name="q" defaultValue={q} type="search" maxLength={100}/></label><button className="button">Buscar</button></form><div className="dashboard-grid">{people.map(p=><Link className="dashboard-card" key={p.id} href={'/pessoas/'+p.username}><h2>{p.display_name}</h2><p>@{p.username} · {p.city}</p></Link>)}</div>{!people.length&&<p>Nenhuma pessoa encontrada.</p>}</div>;}

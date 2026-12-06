@@ -1,0 +1,141 @@
+﻿{
+  "implementation": "test-results/home-desktop.png",
+  "reference": "design/home-palette.json",
+  "measurement": {
+    "k": 8
+  },
+  "entries": [
+    {
+      "specHex": "#ffffff",
+      "role": "background",
+      "nearestImageHex": "#fdfdfd",
+      "deltaE": 0.69,
+      "specCoverage": 0.6615,
+      "imageCoverage": 0.6865
+    },
+    {
+      "specHex": "#161312",
+      "role": "text",
+      "nearestImageHex": "#201814",
+      "deltaE": 4.8,
+      "specCoverage": 0.1068,
+      "imageCoverage": 0.1124
+    },
+    {
+      "specHex": "#423a31",
+      "role": "unassigned",
+      "nearestImageHex": "#201814",
+      "deltaE": 16.18,
+      "specCoverage": 0.0712,
+      "imageCoverage": 0.0329
+    },
+    {
+      "specHex": "#c6d4d7",
+      "role": "unassigned",
+      "nearestImageHex": "#ccc3ae",
+      "deltaE": 16.05,
+      "specCoverage": 0.047,
+      "imageCoverage": 0
+    },
+    {
+      "specHex": "#6a7b83",
+      "role": "unassigned",
+      "nearestImageHex": "#648aa9",
+      "deltaE": 15.07,
+      "specCoverage": 0.0453,
+      "imageCoverage": 0.0216
+    },
+    {
+      "specHex": "#b7a992",
+      "role": "unassigned",
+      "nearestImageHex": "#ccc3ae",
+      "deltaE": 9.52,
+      "specCoverage": 0.0333,
+      "imageCoverage": 0.0339
+    },
+    {
+      "specHex": "#a65b36",
+      "role": "accent",
+      "nearestImageHex": "#793210",
+      "deltaE": 16.51,
+      "specCoverage": 0.0262,
+      "imageCoverage": 0.1127
+    },
+    {
+      "specHex": "#277cc1",
+      "role": "unassigned",
+      "nearestImageHex": "#648aa9",
+      "deltaE": 23.62,
+      "specCoverage": 0.0086,
+      "imageCoverage": 0
+    }
+  ],
+  "implementationClusters": [
+    {
+      "imageHex": "#fdfdfd",
+      "imageCoverage": 0.6865,
+      "nearestSpecHex": "#ffffff",
+      "nearestSpecRole": "background",
+      "deltaE": 0.69
+    },
+    {
+      "imageHex": "#201814",
+      "imageCoverage": 0.1124,
+      "nearestSpecHex": "#161312",
+      "nearestSpecRole": "text",
+      "deltaE": 4.8
+    },
+    {
+      "imageHex": "#793210",
+      "imageCoverage": 0.0493,
+      "nearestSpecHex": "#a65b36",
+      "nearestSpecRole": "accent",
+      "deltaE": 16.51
+    },
+    {
+      "imageHex": "#ccc3ae",
+      "imageCoverage": 0.0339,
+      "nearestSpecHex": "#b7a992",
+      "nearestSpecRole": "unassigned",
+      "deltaE": 9.52
+    },
+    {
+      "imageHex": "#3f4a58",
+      "imageCoverage": 0.0329,
+      "nearestSpecHex": "#423a31",
+      "nearestSpecRole": "unassigned",
+      "deltaE": 17.85
+    },
+    {
+      "imageHex": "#a06a5a",
+      "imageCoverage": 0.0328,
+      "nearestSpecHex": "#a65b36",
+      "nearestSpecRole": "accent",
+      "deltaE": 18.6
+    },
+    {
+      "imageHex": "#d97116",
+      "imageCoverage": 0.0306,
+      "nearestSpecHex": "#a65b36",
+      "nearestSpecRole": "accent",
+      "deltaE": 30.96
+    },
+    {
+      "imageHex": "#648aa9",
+      "imageCoverage": 0.0216,
+      "nearestSpecHex": "#6a7b83",
+      "nearestSpecRole": "unassigned",
+      "deltaE": 15.07
+    }
+  ],
+  "meanDeltaE": 4.62,
+  "maxDeltaE": 30.96,
+  "coverageDrift": 0.2353,
+  "thresholds": {
+    "meanDeltaE": 5,
+    "maxDeltaE": 20,
+    "coverageDrift": 0.35,
+    "significantCoverage": 0.005
+  },
+  "pass": false
+}

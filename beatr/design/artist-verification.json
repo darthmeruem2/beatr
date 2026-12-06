@@ -1,0 +1,141 @@
+﻿{
+  "implementation": "test-results/artist-desktop.png",
+  "reference": "design/artist-palette.json",
+  "measurement": {
+    "k": 8
+  },
+  "entries": [
+    {
+      "specHex": "#ffffff",
+      "role": "background",
+      "nearestImageHex": "#fefefe",
+      "deltaE": 0.35,
+      "specCoverage": 0.8658,
+      "imageCoverage": 0.8436
+    },
+    {
+      "specHex": "#071216",
+      "role": "text",
+      "nearestImageHex": "#131c20",
+      "deltaE": 4.78,
+      "specCoverage": 0.0296,
+      "imageCoverage": 0.0426
+    },
+    {
+      "specHex": "#2b3535",
+      "role": "unassigned",
+      "nearestImageHex": "#384848",
+      "deltaE": 8.3,
+      "specCoverage": 0.027,
+      "imageCoverage": 0.0203
+    },
+    {
+      "specHex": "#a2a492",
+      "role": "unassigned",
+      "nearestImageHex": "#a8a48f",
+      "deltaE": 2.94,
+      "specCoverage": 0.0235,
+      "imageCoverage": 0.0279
+    },
+    {
+      "specHex": "#666e65",
+      "role": "unassigned",
+      "nearestImageHex": "#71736a",
+      "deltaE": 3.52,
+      "specCoverage": 0.0217,
+      "imageCoverage": 0.0283
+    },
+    {
+      "specHex": "#c14649",
+      "role": "unassigned",
+      "nearestImageHex": "#c43233",
+      "deltaE": 12.77,
+      "specCoverage": 0.0158,
+      "imageCoverage": 0.0172
+    },
+    {
+      "specHex": "#cecabd",
+      "role": "unassigned",
+      "nearestImageHex": "#cecbc2",
+      "deltaE": 2.19,
+      "specCoverage": 0.0115,
+      "imageCoverage": 0.0201
+    },
+    {
+      "specHex": "#ad0104",
+      "role": "accent",
+      "nearestImageHex": "#c43233",
+      "deltaE": 16.47,
+      "specCoverage": 0.0051,
+      "imageCoverage": 0
+    }
+  ],
+  "implementationClusters": [
+    {
+      "imageHex": "#fefefe",
+      "imageCoverage": 0.8436,
+      "nearestSpecHex": "#ffffff",
+      "nearestSpecRole": "background",
+      "deltaE": 0.35
+    },
+    {
+      "imageHex": "#131c20",
+      "imageCoverage": 0.0426,
+      "nearestSpecHex": "#071216",
+      "nearestSpecRole": "text",
+      "deltaE": 4.78
+    },
+    {
+      "imageHex": "#a8a48f",
+      "imageCoverage": 0.0279,
+      "nearestSpecHex": "#a2a492",
+      "nearestSpecRole": "unassigned",
+      "deltaE": 2.94
+    },
+    {
+      "imageHex": "#71736a",
+      "imageCoverage": 0.0246,
+      "nearestSpecHex": "#666e65",
+      "nearestSpecRole": "unassigned",
+      "deltaE": 3.52
+    },
+    {
+      "imageHex": "#384848",
+      "imageCoverage": 0.0203,
+      "nearestSpecHex": "#2b3535",
+      "nearestSpecRole": "unassigned",
+      "deltaE": 8.3
+    },
+    {
+      "imageHex": "#cecbc2",
+      "imageCoverage": 0.0201,
+      "nearestSpecHex": "#cecabd",
+      "nearestSpecRole": "unassigned",
+      "deltaE": 2.19
+    },
+    {
+      "imageHex": "#c43233",
+      "imageCoverage": 0.0172,
+      "nearestSpecHex": "#c14649",
+      "nearestSpecRole": "unassigned",
+      "deltaE": 12.77
+    },
+    {
+      "imageHex": "#4f96bb",
+      "imageCoverage": 0.0037,
+      "nearestSpecHex": "#666e65",
+      "nearestSpecRole": "unassigned",
+      "deltaE": 33.49
+    }
+  ],
+  "meanDeltaE": 1.22,
+  "maxDeltaE": 16.47,
+  "coverageDrift": 0.068,
+  "thresholds": {
+    "meanDeltaE": 5,
+    "maxDeltaE": 20,
+    "coverageDrift": 0.35,
+    "significantCoverage": 0.005
+  },
+  "pass": true
+}

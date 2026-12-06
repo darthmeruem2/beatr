@@ -1,0 +1,5 @@
+import {createHmac,timingSafeEqual} from 'node:crypto';
+import {z} from 'zod';
+const payload=z.object({event:z.string().uuid(),ticket:z.string().uuid(),nonce:z.string().uuid()});
+export function signTicket(value:z.infer<typeof payload>,secret:string){if(secret.length<32)throw new Error('Ticket signing secret must contain at least 32 characters');const p=payload.parse(value);const body=['v1',p.event,p.ticket,p.nonce].join('.');return body+'.'+createHmac('sha256',secret).update(body).digest('base64url');}
+export function verifyTicket(token:string,secret:string){if(secret.length<32)throw new Error('Invalid signing configuration');if(token.length>240)throw new Error('Invalid ticket');const parts=token.split('.');if(parts.length!==5||parts[0]!=='v1')throw new Error('Invalid ticket');const body=parts.slice(0,4).join('.');const expected=createHmac('sha256',secret).update(body).digest();const supplied=Buffer.from(parts[4],'base64url');if(supplied.length!==expected.length||!timingSafeEqual(supplied,expected))throw new Error('Invalid signature');return payload.parse({event:parts[1],ticket:parts[2],nonce:parts[3]});}

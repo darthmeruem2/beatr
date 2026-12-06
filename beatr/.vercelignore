@@ -1,0 +1,15 @@
+design original
+font
+.preview
+.npm-cache
+test-results
+node_modules
+.git
+.env*
+supabase
+design
+docs
+tests
+scripts/check*.mjs
+scripts/design-dna
+scripts/prepare-assets.mjs

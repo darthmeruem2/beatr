@@ -1,0 +1,58 @@
+{
+  "source": {
+    "file": "Perfil.png",
+    "width": 2732,
+    "height": 7156
+  },
+  "measurement": {
+    "k": 8,
+    "sampling": {
+      "method": "deterministic_stratified",
+      "max_pixels": 160000,
+      "sampled_pixels": 160000
+    }
+  },
+  "palette": [
+    {
+      "hex": "#ffffff",
+      "coverage": 0.8658,
+      "role": "background"
+    },
+    {
+      "hex": "#071216",
+      "coverage": 0.0296,
+      "role": "text"
+    },
+    {
+      "hex": "#2b3535",
+      "coverage": 0.027,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#a2a492",
+      "coverage": 0.0235,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#666e65",
+      "coverage": 0.0217,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#c14649",
+      "coverage": 0.0158,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#cecabd",
+      "coverage": 0.0115,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#ad0104",
+      "coverage": 0.0051,
+      "role": "accent"
+    }
+  ],
+  "measured": true
+}

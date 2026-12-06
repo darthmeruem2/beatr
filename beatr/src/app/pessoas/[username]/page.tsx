@@ -1,0 +1,9 @@
+import {notFound} from 'next/navigation';
+import Link from 'next/link';
+import {serverClient} from '@/lib/supabase/server';
+import {hasBackend} from '@/lib/env';
+import {profileSchema,formatDate} from '@/lib/domain';
+import {socialState} from '@/server/social';
+import {currentUser} from '@/server/auth';
+import {ActionButton,ShareButton} from '@/components/Actions';
+export default async function Person({params}:{params:Promise<{username:string}>}){if(!hasBackend())notFound();const{username}=await params;const c=await serverClient();const{data}=await c.from('profiles').select('*').eq('username',username).maybeSingle();if(!data)notFound();const p=profileSchema.parse(data);const[state,user,activities]=await Promise.all([socialState('person',p.id),currentUser(),c.from('activities').select('id,kind,created_at,events(name,slug)').eq('user_id',p.id).order('created_at',{ascending:false}).limit(40)]);return <div className="container product-page">{p.avatar_url&&<img className="profile-avatar" src={p.avatar_url} alt={p.display_name}/>}<h1>{p.display_name}</h1><p>@{p.username} · {p.city}</p><p className="content-copy">{p.bio}</p><div className="inline-actions">{user?.id!==p.id&&<ActionButton action={{action:'follow',kind:'person',id:p.id,follow:true}} toggle initial={state.follow} onLabel="Seguindo">Seguir</ActionButton>}<ShareButton/></div><section className="section"><h2>Atividades</h2>{!activities.data?.length&&<p className="empty-state">Nenhuma atividade disponível para você neste perfil.</p>}{activities.data?.map(a=>{const e=Array.isArray(a.events)?a.events[0]:a.events;return e?<article className="event-row" key={a.id}><p>{a.kind==='going'?'Vai a':a.kind==='attended'?'Foi a':'Tem interesse em'} <Link href={'/evento/'+e.slug}>{e.name}</Link> · {formatDate(a.created_at)}</p></article>:null;})}</section></div>;}

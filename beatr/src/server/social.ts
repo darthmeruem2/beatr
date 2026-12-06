@@ -1,0 +1,4 @@
+import 'server-only';
+import {currentUser} from './auth';
+import {serverClient} from '@/lib/supabase/server';
+export async function socialState(kind:'artist'|'venue'|'person'|'event',id:string){const user=await currentUser();if(!user)return {follow:false,saved:false,response:'none'};const c=await serverClient();if(kind==='event'){const[s,r]=await Promise.all([c.from('saved_events').select('event_id').eq('user_id',user.id).eq('event_id',id).maybeSingle(),c.from('event_responses').select('status').eq('user_id',user.id).eq('event_id',id).maybeSingle()]);return{follow:false,saved:Boolean(s.data),response:r.data?.status||'none'};}const f=await c.from('follows').select('id').eq('user_id',user.id).eq(kind==='person'?'target_user_id':kind+'_id',id).maybeSingle();return{follow:Boolean(f.data),saved:false,response:'none'};}

@@ -1,0 +1,58 @@
+{
+  "source": {
+    "file": "hero-reference-crop.png",
+    "width": 1200,
+    "height": 381
+  },
+  "measurement": {
+    "k": 8,
+    "sampling": {
+      "method": "deterministic_stratified",
+      "max_pixels": 160000,
+      "sampled_pixels": 160000
+    }
+  },
+  "palette": [
+    {
+      "hex": "#5b2306",
+      "coverage": 0.2433,
+      "role": "background"
+    },
+    {
+      "hex": "#260c04",
+      "coverage": 0.2197,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#8f3e08",
+      "coverage": 0.1818,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#c35c0e",
+      "coverage": 0.1555,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#ef7e0c",
+      "coverage": 0.1298,
+      "role": "accent"
+    },
+    {
+      "hex": "#fbf7e9",
+      "coverage": 0.0325,
+      "role": "text"
+    },
+    {
+      "hex": "#f3c650",
+      "coverage": 0.0261,
+      "role": "unassigned"
+    },
+    {
+      "hex": "#883d53",
+      "coverage": 0.0112,
+      "role": "unassigned"
+    }
+  ],
+  "measured": true
+}

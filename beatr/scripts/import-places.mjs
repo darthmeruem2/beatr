@@ -1,0 +1,11 @@
+import {createReadStream} from 'node:fs';
+import {createInterface} from 'node:readline';
+import {createClient} from '@supabase/supabase-js';
+const file=process.argv[2];const apply=process.argv.includes('--apply');
+if(!file)throw new Error('Uso: node --env-file=.env.local scripts/import-places.mjs arquivo.geojsonl [--apply]');
+const types={bar:'BAR',pub:'PUB',nightclub:'NIGHTCLUB',music_venue:'MUSIC_VENUE',concert_hall:'CONCERT_HALL',event_space:'EVENT_SPACE',rooftop_bar:'ROOFTOP',arena:'ARENA',cultural_center:'CULTURAL_SPACE'};
+const safe=url=>{try{const parsed=new URL(url);return parsed.protocol==='https:'&&!parsed.username&&!parsed.password?parsed.href:null;}catch{return null;}};
+const c=apply?createClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.SUPABASE_SECRET_KEY,{auth:{persistSession:false,autoRefreshToken:false}}):null;
+const counts={read:0,eligible:0,skipped:0,imported:0,duplicate_review:0,owner_preserved:0,failed:0};
+for await(const line of createInterface({input:createReadStream(file),crlfDelay:Infinity})){if(!line.trim())continue;counts.read++;try{const feature=JSON.parse(line);const p=feature.properties||feature;const coordinates=feature.geometry?.coordinates;const type=types[p.basic_category||p.taxonomy?.primary||p.categories?.primary];const address=p.addresses?.[0]||{};if(!type||!coordinates||p.confidence<0.8||p.operating_status!=='open'||address.country!=='BR'||coordinates[1]<-24.1||coordinates[1]>-23||coordinates[0]<-47.3||coordinates[0]>-45.8){counts.skipped++;continue;}const record={external_id:p.id||feature.id,name:p.names?.primary,latitude:coordinates[1],longitude:coordinates[0],venue_type:type,city:address.locality||'São Paulo',address_line:address.freeform||'',website:safe(p.websites?.[0]),phone:p.phones?.[0]||null,confidence:p.confidence,sources:p.sources||[]};if(!record.external_id||!record.name){counts.skipped++;continue;}counts.eligible++;if(c){const{data,error}=await c.rpc('import_overture_place',{p_record:record});if(error){counts.failed++;console.error(JSON.stringify({line:counts.read,code:error.code}));}else counts[data.status]++;}}catch{counts.failed++;console.error(JSON.stringify({line:counts.read,error:'Invalid record'}));}}
+console.log(JSON.stringify({mode:apply?'apply':'dry-run',...counts},null,2));if(counts.failed)process.exitCode=1;
